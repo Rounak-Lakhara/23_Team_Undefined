@@ -13,7 +13,7 @@ A mobile-first, static multi-page prototype that helps construction sites record
 
 ## Documents
 
-- **Product Requirements Document (PDF):** [SiteFlow_PRD_Readable.pdf](docs/SiteFlow_PRD_Readable.pdf)
+- **Product Requirements Document (PDF):** https://drive.google.com/drive/my-drive
   
 
 ## The problem
