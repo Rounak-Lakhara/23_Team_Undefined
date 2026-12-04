@@ -1,0 +1,99 @@
+/* ============================================
+   issue/style.css - sirf Issue page ke styles
+   ============================================ */
+
+/* ---- Page layout (form body + footer ek hi column me) ---- */
+.issue-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.issue-form__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+/* ---- Section 1 > yard balance pill ---- */
+.balance-pill {
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---- Section 2 > 2-column touch cards ---- */
+.location-card {
+  flex: 1 1 calc(50% - 6px);
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* ---- Section 4 > quantity ---- */
+.qty-input {
+  min-height: 72px;
+  text-align: right;
+}
+
+.qty-input--error {
+  border-color: var(--danger);
+}
+
+.stepper-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stepper-grid > .btn {
+  flex: 1 1 calc(33.333% - 12px);
+}
+
+.overdraw-warning {
+  color: var(--danger);
+}
+
+.issue-status {
+  color: var(--on-success-container);
+}
+
+/* ---- Tablet ---- */
+@media (min-width: 768px) {
+  .stepper-grid > .btn {
+    flex: 1 1 0;
+  }
+
+  .issue-form__body {
+    padding-top: 24px;
+  }
+}
+
+/* ---- Desktop ---- */
+@media (min-width: 1200px) {
+  .issue-form__body {
+    max-width: 800px;
+  }
+}
+
+/* ---- Naya location / gang add karne ka row ---- */
+.add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.add-row .field {
+  flex: 1 1 200px;
+}
+
+.add-row .btn {
+  flex: 1 1 140px;
+}
+
+.chip--add {
+  border-style: dashed;
+  border-color: var(--on-surface);
+}
