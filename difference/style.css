@@ -1,0 +1,181 @@
+/* ============================================
+   difference/style.css - sirf Difference page ke styles
+   ============================================ */
+
+/* ---- Page layout ---- */
+.gap-report {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+/* ---- Filter bar ---- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-bar__select {
+  flex: 1 1 140px;
+  font-weight: 600;
+}
+
+/* ---- Reconciliation summary ---- */
+.variance-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.variance-summary__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.variance-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.variance-row__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Bar colors */
+.variance-bar--blue {
+  background: #3B82F6;
+}
+
+.variance-bar--amber {
+  background: #F59E0B;
+}
+
+.variance-bar--slate {
+  background: #64748B;
+}
+
+/* Bar widths (inline style ki jagah classes) */
+.fill-100 {
+  width: 100%;
+}
+
+.fill-84 {
+  width: 84%;
+}
+
+.fill-11 {
+  width: 11%;
+}
+
+/* Unaccounted gap pill */
+.gap-pill {
+  padding: 8px 16px;
+  background: #FFEDEB;
+  color: #68000A;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---- Diagnostic card ---- */
+.diagnostic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #FFEDEB;
+  color: #68000A;
+}
+
+.diagnostic-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+/* ---- Difference log rows ---- */
+.diff-log__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.diff-log__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.diff-log__qty {
+  color: var(--danger);
+}
+
+.diff-log__place {
+  flex: 1 1 100%;
+}
+
+.diff-log__action {
+  flex: 1 1 100%;
+}
+
+.copy-status {
+  color: var(--on-success-container);
+}
+
+/* ---- Tablet ---- */
+@media (min-width: 768px) {
+  .gap-report {
+    padding-top: 24px;
+  }
+
+  .filter-bar__select {
+    flex: 0 1 240px;
+  }
+
+  .diff-log__row {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .diff-log__cell {
+    flex: 0 0 80px;
+  }
+
+  .diff-log__place {
+    flex: 1;
+  }
+
+  .diff-log__action {
+    flex: 0 0 auto;
+  }
+}
+
+/* ---- Desktop: summary aur diagnostic side-by-side ---- */
+@media (min-width: 1200px) {
+  .gap-report {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .filter-bar,
+  .diff-log,
+  .copy-status {
+    flex: 1 1 100%;
+  }
+
+  .variance-summary,
+  .diagnostic-card {
+    flex: 1 1 calc(50% - 10px);
+  }
+}

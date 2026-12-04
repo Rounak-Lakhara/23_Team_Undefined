@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteFlow - Stock Difference &amp; Leakage</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Header: back link aur title -->
+  <header class="top-header">
+    <a class="top-header__action" href="../home/index.html" aria-label="Back to home">
+      <!-- Upload back-arrow-icon.svg here -->
+      Back
+    </a>
+    <h1 class="headline-sm top-header__title">STOCK DIFFERENCE &amp; LEAKAGE</h1>
+  </header>
+
+  <main class="container gap-report">
+
+    <!-- Filter bar: material + period -->
+    <section class="filter-bar">
+      <select class="field filter-bar__select" aria-label="Material">
+        <option>CEMENT</option>
+        <option>STEEL</option>
+        <option>BRICKS</option>
+      </select>
+      <select class="field filter-bar__select" aria-label="Period">
+        <option>THIS WEEK</option>
+        <option>THIS MONTH</option>
+      </select>
+    </section>
+
+    <!-- Reconciliation summary: 3 comparison bars -->
+    <section class="card variance-summary">
+      <h2 class="headline-md">Reconciliation Summary</h2>
+      <ul class="variance-summary__list">
+        <li class="variance-row">
+          <p class="variance-row__label"><span class="label-lg">Total Arrived at Gate</span><span class="mono-sm" id="val-arrived">500 Bags</span></p>
+          <div class="progress-track"><div class="progress-fill variance-bar--blue fill-100"></div></div>
+        </li>
+        <li class="variance-row">
+          <p class="variance-row__label"><span class="label-lg">Recorded as Issued</span><span class="mono-sm" id="val-issued">420 Bags</span></p>
+          <div class="progress-track"><div class="progress-fill variance-bar--amber fill-84"></div></div>
+        </li>
+        <li class="variance-row">
+          <p class="variance-row__label"><span class="label-lg">Current Physical Count</span><span class="mono-sm" id="val-physical">55 Bags</span></p>
+          <div class="progress-track"><div class="progress-fill variance-bar--slate fill-11"></div></div>
+        </li>
+      </ul>
+      <p class="badge-pill gap-pill" id="val-gap">UNACCOUNTED GAP: -25 Bags (5.0% Difference)</p>
+    </section>
+
+    <!-- Discrepancy diagnostic: probable leakage -->
+    <article class="diagnostic-card danger-glow">
+      <h2 class="headline-sm">Probable Leakage Locations</h2>
+      <ul class="diagnostic-card__list">
+        <li class="body-md">Over-batching during 2nd Floor Slab casting (+12 bags)</li>
+        <li class="body-md">Unrecorded use at Site Office boundary mortar work</li>
+        <li class="body-md">Yard moisture spoilage / broken bag handling loss</li>
+      </ul>
+    </article>
+
+    <!-- Recent difference log (flex rows, no table) -->
+    <section class="diff-log">
+      <h2 class="headline-md">Recent Difference Log</h2>
+      <ul class="diff-log__list">
+        <li class="card diff-log__row">
+          <span class="mono-sm diff-log__cell">02 Dec</span>
+          <span class="label-lg diff-log__cell">Cement</span>
+          <span class="mono-sm diff-log__cell diff-log__qty">-15 Bags</span>
+          <span class="body-md diff-log__place">2nd Floor Slab Casting</span>
+          <button class="btn btn-outline diff-log__action" type="button">Investigate</button>
+        </li>
+        <li class="card diff-log__row">
+          <span class="mono-sm diff-log__cell">30 Nov</span>
+          <span class="label-lg diff-log__cell">Steel</span>
+          <span class="mono-sm diff-log__cell diff-log__qty">-0.4 Ton</span>
+          <span class="body-md diff-log__place">Column Cage Offcuts</span>
+          <button class="btn btn-outline diff-log__action" type="button">Investigate</button>
+        </li>
+        <li class="card diff-log__row">
+          <span class="mono-sm diff-log__cell">28 Nov</span>
+          <span class="label-lg diff-log__cell">Bricks</span>
+          <span class="mono-sm diff-log__cell diff-log__qty">-250 Pcs</span>
+          <span class="body-md diff-log__place">Outer Compound Wall</span>
+          <button class="btn btn-outline diff-log__action" type="button">Investigate</button>
+        </li>
+      </ul>
+    </section>
+
+    <p class="label-lg copy-status" id="copy-status" role="status"></p>
+
+  </main>
+
+  <!-- Bottom actions -->
+  <footer class="sticky-footer">
+    <button class="btn btn-outline" type="button">LOG PHYSICAL COUNT AUDIT</button>
+    <button class="btn btn-primary" type="button" onclick="copySummary()">EXPORT WHATSAPP SUMMARY</button>
+  </footer>
+
+</body>
+</html>
