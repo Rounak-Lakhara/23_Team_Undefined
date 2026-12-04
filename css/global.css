@@ -1,0 +1,423 @@
+/* ============================================
+   SiteFlow - css/global.css
+   Yahan sirf reusable styles hain (reset, tokens, buttons, typography, shared components)
+   ============================================ */
+
+/* ---- 1. Google Fonts import (file ke top par hi rehna chahiye) ---- */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap');
+
+/* ---- 2. CSS Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- 3. Color tokens (Light mode default) ---- */
+:root {
+  /* Primary brand */
+  --primary: #F59E0B;
+  --on-primary: #0F172A;
+  --primary-container: #FFEEDE;
+  --on-primary-container: #472A00;
+
+  /* Status colors */
+  --success: #10B981;
+  --on-success: #002113;
+  --success-container: #BEFFDB;
+  --on-success-container: #003824;
+  --danger: #EF4444;
+  --on-danger: #410004;
+  --danger-container: #FFEDEB;
+  --on-danger-container: #68000A;
+
+  /* Light surfaces */
+  --surface: #F8FAFC;
+  --surface-container: #FFFFFF;
+  --on-surface: #0F172A;
+  --on-surface-variant: #64748B;
+  /* Outline dark kiya: dhoop me bhi saaf dikhe */
+  --outline: #64748B;
+  --track: #E2E8F0;
+
+  /* Dark surfaces (night mode) */
+  --dark-surface: #09090B;
+  --dark-surface-container: #18181B;
+  --dark-outline: #27272A;
+
+  /* Slate button color (dark mode me alag hota hai) */
+  --slate: #0F172A;
+}
+
+/* ---- 4. Night-shift mode (body par .dark-mode class lagti hai) ---- */
+.dark-mode {
+  --surface: var(--dark-surface);
+  --surface-container: var(--dark-surface-container);
+  --outline: var(--dark-outline);
+  --track: var(--dark-outline);
+  --on-surface: #F8FAFC;
+  --on-surface-variant: #A1A1AA;
+  --slate: #3F3F46;
+}
+
+/* ---- 5. Base styles ---- */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* hidden attribute hamesha kaam kare */
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Keyboard focus clearly dikhna chahiye */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---- 6. Typography utilities ---- */
+.stock-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.headline-lg {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.headline-md {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.headline-sm {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+
+.body-lg {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.body-md {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.label-lg {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.label-sm {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+}
+
+.mono-sm {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+/* Tablet + Desktop par bade sizes */
+@media (min-width: 768px) {
+  .stock-number {
+    font-size: 56px;
+    line-height: 64px;
+  }
+
+  .headline-lg {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+
+/* ---- 7. Layout container ---- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+/* ---- 8. Buttons (glove-friendly: min 56px height) ---- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 20px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Amber primary button */
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Slate button */
+.btn-slate {
+  background: var(--slate);
+  color: #FFFFFF;
+}
+
+/* Emerald WhatsApp / success button */
+.btn-success {
+  background: var(--success);
+  color: #FFFFFF;
+}
+
+/* Outlined button */
+.btn-outline {
+  background: transparent;
+  border-color: var(--on-surface);
+  color: var(--on-surface);
+}
+
+/* ---- 9. Top header (sab pages me shared) ---- */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px max(16px, calc((100% - 1200px) / 2));
+  background: var(--surface-container);
+  border-bottom: 1px solid var(--outline);
+}
+
+/* Header title (center me, jab back + help buttons hon) */
+.top-header__title {
+  flex: 1;
+  text-align: center;
+}
+
+/* Header ke right side ke controls */
+.top-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Header icon / text buttons (56px touch target) */
+.top-header__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0 12px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: transparent;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ---- 10. Sticky bottom bar (shared) ---- */
+.sticky-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px max(16px, calc((100% - 1200px) / 2));
+  background: var(--surface-container);
+  border-top: 1px solid var(--outline);
+}
+
+.sticky-footer > .btn {
+  flex: 1 1 150px;
+}
+
+/* ---- 11. Cards, badges, progress ---- */
+.card {
+  padding: 16px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface-container);
+}
+
+/* Critical card glow */
+.danger-glow {
+  border: 1px solid var(--danger);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+}
+
+.badge-pill--danger {
+  background: var(--danger-container);
+  color: var(--on-danger-container);
+  border: 1px solid var(--danger);
+}
+
+.badge-pill--success {
+  background: var(--success-container);
+  color: var(--on-success-container);
+}
+
+.badge-pill--warning {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.progress-track {
+  display: flex;
+  width: 100%;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.progress-fill--danger {
+  background: var(--danger);
+}
+
+.progress-fill--success {
+  background: var(--success);
+}
+
+.progress-fill--warning {
+  background: var(--primary);
+}
+
+/* ---- 12. Form pieces (inward, issue, difference me shared) ---- */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Selectable chips / touch cards */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 2px solid var(--outline);
+  border-radius: 9999px;
+  background: var(--surface-container);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip--active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Inputs / dropdowns */
+.field {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface-container);
+}
