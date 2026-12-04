@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiteFlow | Material Inventory System</title>
+  <meta name="description" content="SiteFlow entry page. Opens the home page automatically.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Sends the visitor to the home page right away (0 = no waiting) -->
+  <meta http-equiv="refresh" content="0; url=home/home.html">
+
+  <!-- Fonts (same as every other page) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared styles + script. Paths start from THIS folder, so no "../" here -->
+  <link rel="stylesheet" href="global/global.css">
+  <script src="global/global.js"></script>
+
+  <style>
+    /* Only seen if the automatic redirect is blocked */
+    .entry { min-height: 100vh; display: grid; place-items: center; padding: var(--gutter-lg) var(--gutter-md); }
+    .entry__box { width: 100%; max-width: 480px; display: grid; gap: var(--gutter-lg); }
+    .entry__logo { width: 156px; height: 52px; }
+    .entry__links { display: grid; gap: var(--gutter-sm); }
+  </style>
+</head>
+<body>
+  <main class="entry" id="main">
+    <div class="card entry__box">
+      <img class="entry__logo" src="assets/logo.svg" alt="SiteFlow - Material Inventory System">
+      <div>
+        <h1>Opening SiteFlow</h1>
+        <p class="muted">If the home page does not open, pick a page below.</p>
+      </div>
+
+      <!-- Links to all five pages -->
+      <nav class="entry__links" aria-label="All pages">
+        <a class="btn" href="home/home.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Open Home</a>
+        <a class="btn" href="inventory/inventory.html"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Open Inventory</a>
+        <a class="btn" href="alerts/alerts.html"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>View Alerts</a>
+        <a class="btn" href="orders/orders.html"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>Track Orders</a>
+        <a class="btn" href="reports/reports.html"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>View Reports</a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
