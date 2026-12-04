@@ -9,12 +9,12 @@ A mobile-first, static multi-page prototype that helps construction sites record
 ## Live demo
 
 - **Deployed website (Vercel):** [team-undefined-nu.vercel.app/home/index.html](https://team-undefined-nu.vercel.app/home/index.html)
-- **Difference Tracker page:** [team-undefined-nu.vercel.app/difference/index.html](https://team-undefined-nu.vercel.app/difference/index.html)
+  
 
 ## Documents
 
 - **Product Requirements Document (PDF):** [SiteFlow_PRD_Readable.pdf](docs/SiteFlow_PRD_Readable.pdf)
-- **Front-End UI/UX Design Specification:** [SiteFlow_Frontend_Design_Specification.md](docs/SiteFlow_Frontend_Design_Specification.md)
+  
 
 ## The problem
 
