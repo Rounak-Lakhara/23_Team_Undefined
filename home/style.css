@@ -1,0 +1,257 @@
+/* ============================================
+   home/style.css - sirf Home page ke styles
+   ============================================ */
+
+/* ---- Page layout (mobile: ek column) ---- */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+.dashboard__title {
+  margin-bottom: 12px;
+}
+
+/* ---- Header > alert button ---- */
+.top-header__action--alert {
+  background: #B91C1C;
+  border-color: #B91C1C;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* ---- Urgent banner ---- */
+.alert-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--danger);
+  border-radius: 12px;
+  background: var(--danger-container);
+  color: var(--on-danger-container);
+}
+
+.alert-banner__text {
+  flex: 1 1 220px;
+}
+
+.alert-banner__cta {
+  flex: 1 1 100%;
+  background: #B91C1C;
+  color: #FFFFFF;
+}
+
+/* ---- Material cards ---- */
+/* Horizontal scroll row: cards side-by-side, swipe karke aur dekho */
+.stock-list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  margin: 0 -8px;
+  padding: 12px 8px 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.material-card {
+  display: flex;
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.material-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 48x48 icon placeholder box */
+.material-card__icon {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--primary-container);
+}
+
+.material-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.material-card__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ---- Progress bar widths (inline style ki jagah classes) ---- */
+.fill-15 {
+  width: 15%;
+}
+
+.fill-68 {
+  width: 68%;
+}
+
+.fill-28 {
+  width: 28%;
+}
+
+.fill-55 {
+  width: 55%;
+}
+
+.fill-20 {
+  width: 20%;
+}
+
+.fill-60 {
+  width: 60%;
+}
+
+.fill-22 {
+  width: 22%;
+}
+
+/* ---- Activity ticker ---- */
+.activity__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity__item--flagged {
+  border-color: var(--danger);
+  background: var(--danger-container);
+  color: var(--on-danger-container);
+}
+
+.activity__time {
+  color: var(--on-surface-variant);
+}
+
+.activity__item--flagged .activity__time {
+  color: var(--on-danger-container);
+}
+
+/* ---- Tablet (768px - 1199px) ---- */
+@media (min-width: 768px) {
+  .dashboard {
+    padding-top: 24px;
+  }
+
+  .alert-banner__cta {
+    flex: 0 0 auto;
+    min-width: 140px;
+  }
+
+  .material-card {
+    flex-basis: 300px;
+  }
+
+  .activity__item {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+/* ---- Desktop (1200px+) ---- */
+@media (min-width: 1200px) {
+  .material-card {
+    flex-basis: 320px;
+  }
+}
+
+/* ---- Material card icon (Feather, 16x16) ---- */
+.material-card__icon {
+  border: 1px solid var(--outline);
+  color: var(--on-primary-container);
+}
+
+/* ---- Inventory by brand ---- */
+.inventory__list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  margin: 0 -8px;
+  padding: 4px 8px 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.inventory-group {
+  display: flex;
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inventory-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--outline);
+}
+
+.inventory-group__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.inventory-group__row:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .inventory-group {
+    flex-basis: 300px;
+  }
+}
+
+/* ---- Header > site location picker ---- */
+.site-picker {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.site-picker__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--on-surface-variant);
+}
+
+.site-picker__select {
+  min-height: 40px;
+  padding: 0 8px;
+}
