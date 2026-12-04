@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteFlow - Site Stoppage Warning</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Dark overlay backdrop -->
+  <main class="alert-overlay">
+
+    <!-- Critical alert card -->
+    <section class="alert-card danger-glow">
+      <a class="alert-card__back" href="../home/index.html">Back to dashboard</a>
+      <p class="badge-pill badge-pill--danger">
+        <!-- Upload warning-icon.svg here -->
+        SITE STOPPAGE WARNING
+      </p>
+      <h1 class="headline-lg">CEMENT RUNS OUT IN 36 HOURS</h1>
+      <p class="label-lg alert-card__status">Status: CRITICAL (Below Supplier Reorder Threshold)</p>
+
+      <!-- Work impact breakdown -->
+      <article class="card impact-list">
+        <h2 class="headline-sm">Work Impact</h2>
+        <ul>
+          <li class="impact-list__row"><span class="body-md">Current Stock Available</span><span class="label-lg">45 Bags</span></li>
+          <li class="impact-list__row"><span class="body-md">Scheduled Tomorrow</span><span class="label-lg">3rd Floor Column Pouring</span></li>
+          <li class="impact-list__row"><span class="body-md">Minimum Material Needed</span><span class="label-lg">80 Bags</span></li>
+          <li class="impact-list__row impact-list__row--deficit"><span class="body-md">Estimated Deficit</span><span class="label-lg">-35 Bags Deficit</span></li>
+          <li class="impact-list__row"><span class="body-md">Supplier Lead Time</span><span class="label-lg">48 Hours (2 Days)</span></li>
+          <li class="impact-list__row"><span class="body-md">Consequence</span><span class="label-lg">Labor &amp; RMC Pump Idling</span></li>
+        </ul>
+      </article>
+
+      <!-- Pre-composed supplier message -->
+      <article class="order-message">
+        <h2 class="label-lg">Reorder Message</h2>
+        <p class="mono-sm" id="order-message">URGENT ORDER: Site Sector 62 (Tower B) requires 200 bags of OPC 43 Cement delivered by tomorrow 09:00 AM. Current stock at 1.5 days. Please confirm truck dispatch immediately.</p>
+      </article>
+
+      <!-- Immediate action buttons -->
+      <button class="btn btn-success" type="button" onclick="sendOrder()">SEND ORDER ON WHATSAPP</button>
+      <!-- Supplier ka real phone number yahan daalna hai -->
+      <a class="btn btn-slate" href="tel:+910000000000">CALL SUPPLIER DIRECTLY</a>
+      <a class="alert-card__snooze" href="../home/index.html" onclick="snoozeAlert()">SNOOZE ALERT (2 HOURS)</a>
+    </section>
+
+  </main>
+
+</body>
+</html>
