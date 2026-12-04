@@ -1,0 +1,91 @@
+/* ============================================
+   alert/style.css - sirf Alert page ke styles
+   ============================================ */
+
+/* ---- Dark overlay backdrop ---- */
+.alert-overlay {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.92);
+}
+
+/* ---- Alert card ---- */
+.alert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 640px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface-container);
+}
+
+.alert-card__status {
+  color: var(--danger);
+}
+
+/* ---- Work impact rows ---- */
+.impact-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.impact-list__row--deficit .label-lg {
+  color: var(--danger);
+}
+
+/* ---- Reorder message (spec: #F8FAFC card) ---- */
+.order-message {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #64748B;
+  border-radius: 12px;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+
+.order-message .mono-sm {
+  line-height: 20px;
+}
+
+/* ---- Snooze text button ---- */
+.alert-card__snooze {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--on-surface-variant);
+}
+
+/* ---- Tablet / Desktop: card ko vertically center karo ---- */
+@media (min-width: 768px) {
+  .alert-overlay {
+    align-items: center;
+    padding: 32px;
+  }
+
+  .alert-card {
+    padding: 32px;
+  }
+}
+
+/* ---- Back link ---- */
+.alert-card__back {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 56px;
+  font-weight: 600;
+  text-decoration: underline;
+}
