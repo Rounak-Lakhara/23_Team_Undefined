@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-Stock Alerts | SiteFlow</title>
+  <meta name="description" content="Materials that have fallen to or below their minimum level.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Space Grotesk (headings), Plus Jakarta Sans (text), JetBrains Mono (numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles: shared first, then this page only -->
+  <link rel="stylesheet" href="../global/global.css">
+  <link rel="stylesheet" href="alerts.css">
+
+  <!-- Shared script (in <head> so the saved theme is applied before the page paints) -->
+  <script src="../global/global.js"></script>
+</head>
+<body>
+
+  <!-- ===== Header: logo on the far left (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="../home/home.html" aria-label="SiteFlow home">
+        <img src="../assets/logo.svg" alt="SiteFlow - Material Inventory System">
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+<main id="main" class="page">
+  <div class="container">
+
+    <div class="page-head">
+      <div class="page-head__title">
+        <h1>Low-Stock Alerts</h1>
+        <span class="badge badge--danger badge--numeric" title="Open alerts">3</span>
+      </div>
+    </div>
+
+    <!-- One Danger Mode card per material at or below its minimum level -->
+    <div class="grid">
+            <article class="card card--danger col-4">
+        <div class="card__top">
+          <span class="mono-sm muted">STL-012</span>
+          <span class="badge badge--danger badge--dot">Low Stock</span>
+        </div>
+        <h3>Steel Rebar 12 mm</h3>
+        <p class="stock-number alert-number">42<span class="body-md muted"> pcs</span></p>
+        <p class="body-md muted">Site A &middot; Minimum 150 &middot; Short by 108</p>
+        <div class="card__action"><a class="btn" href="../orders/orders.html?material=Steel%20Rebar%2012%20mm"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>Reorder Stock</a></div>
+      </article>
+      <article class="card card--danger col-4">
+        <div class="card__top">
+          <span class="mono-sm muted">AGG-020</span>
+          <span class="badge badge--danger badge--dot">Low Stock</span>
+        </div>
+        <h3>Crushed Stone 20 mm (tonnes)</h3>
+        <p class="stock-number alert-number">18<span class="body-md muted"> tonnes</span></p>
+        <p class="body-md muted">Site A &middot; Minimum 40 &middot; Short by 22</p>
+        <div class="card__action"><a class="btn" href="../orders/orders.html?material=Crushed%20Stone%2020%20mm%20%28tonnes%29"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>Reorder Stock</a></div>
+      </article>
+      <article class="card card--danger col-4">
+        <div class="card__top">
+          <span class="mono-sm muted">WIR-025</span>
+          <span class="badge badge--danger badge--dot">Low Stock</span>
+        </div>
+        <h3>Copper Wire 2.5 mm (coil)</h3>
+        <p class="stock-number alert-number">9<span class="body-md muted"> coils</span></p>
+        <p class="body-md muted">Site C &middot; Minimum 20 &middot; Short by 11</p>
+        <div class="card__action"><a class="btn" href="../orders/orders.html?material=Copper%20Wire%202.5%20mm%20%28coil%29"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>Reorder Stock</a></div>
+      </article>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>
