@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteFlow - Log New Delivery</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Header: back link, title aur help button -->
+  <header class="top-header">
+    <a class="top-header__action" href="../home/index.html" aria-label="Back to home">
+      <!-- Upload back-arrow-icon.svg here -->
+      Back
+    </a>
+    <h1 class="headline-sm top-header__title">LOG NEW DELIVERY</h1>
+    <button class="top-header__action" type="button">
+      <!-- Upload help-icon.svg here -->
+      Help
+    </button>
+  </header>
+
+  <main class="container inward-form">
+
+    <!-- Step 1: Material select karo -->
+    <section class="card form-section">
+      <h2 class="headline-sm">Step 1 - Select Material</h2>
+      <div class="chip-group material-tabs">
+        <button class="chip material-tab chip--active" type="button" data-material="cement" data-unit="Bags" onclick="selectMaterial(this)">CEMENT (BAGS)</button>
+        <button class="chip material-tab" type="button" data-material="steel" data-unit="Tons" onclick="selectMaterial(this)">STEEL (TONS)</button>
+        <button class="chip material-tab" type="button" data-material="bricks" data-unit="Units" onclick="selectMaterial(this)">BRICKS (UNITS)</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Challan ki photo -->
+    <section class="card form-section">
+      <h2 class="headline-sm">Step 2 - Snap Delivery Challan Photo</h2>
+      <label class="upload-box" for="challan-photo">
+        <!-- Upload camera-icon.svg here -->
+        <span class="label-lg" id="upload-text">TAP TO CAPTURE PAPER CHALLAN</span>
+      </label>
+      <input class="upload-input" id="challan-photo" type="file" accept="image/*" capture="environment" hidden>
+    </section>
+
+    <!-- Step 3: Supplier select karo -->
+    <section class="card form-section">
+      <h2 class="headline-sm">Step 3 - Select Supplier</h2>
+      <!-- Material ke hisaab se supplier chips (JS hidden toggle karta hai) -->
+      <div class="chip-group supplier-group" id="supplier-cement">
+        <button class="chip chip--active" type="button" onclick="selectChip(this)">UltraTech Cement</button>
+        <button class="chip" type="button" onclick="selectChip(this)">Ambuja Cements</button>
+        <button class="chip" type="button" onclick="selectChip(this)">ACC Ltd</button>
+        <button class="chip" type="button" onclick="selectChip(this)">+ Other</button>
+      </div>
+      <div class="chip-group supplier-group" id="supplier-steel" hidden>
+        <button class="chip chip--active" type="button" onclick="selectChip(this)">Tata Tiscon</button>
+        <button class="chip" type="button" onclick="selectChip(this)">JSW Neosteel</button>
+        <button class="chip" type="button" onclick="selectChip(this)">SAIL</button>
+        <button class="chip" type="button" onclick="selectChip(this)">+ Other</button>
+      </div>
+      <div class="chip-group supplier-group" id="supplier-bricks" hidden>
+        <button class="chip chip--active" type="button" onclick="selectChip(this)">Shree Ram Bricks</button>
+        <button class="chip" type="button" onclick="selectChip(this)">Rajdhani Brick Kiln</button>
+        <button class="chip" type="button" onclick="selectChip(this)">Balaji Brick Works</button>
+        <button class="chip" type="button" onclick="selectChip(this)">+ Other</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Quantity aur optional details -->
+    <section class="card form-section">
+      <h2 class="headline-sm">Step 4 - Enter Quantity Received</h2>
+      <div class="quantity-box">
+        <input class="field quantity-box__input stock-number" id="quantity" type="number" inputmode="numeric" min="0" value="0" aria-label="Quantity received">
+        <span class="label-lg quantity-box__unit" id="quantity-unit">Bags</span>
+      </div>
+      <div class="stepper-grid">
+        <button class="btn btn-outline" type="button" onclick="addQuantity(10)">+10</button>
+        <button class="btn btn-outline" type="button" onclick="addQuantity(25)">+25</button>
+        <button class="btn btn-outline" type="button" onclick="addQuantity(50)">+50</button>
+        <button class="btn btn-outline" type="button" onclick="addQuantity(100)">+100</button>
+        <button class="btn btn-slate" type="button" onclick="addQuantity(0)">CLEAR</button>
+      </div>
+
+      <label class="label-lg" for="vehicle-no">Vehicle No (optional)</label>
+      <input class="field" id="vehicle-no" type="text" placeholder="e.g. DL 01 AB 4321">
+      <p class="body-md">Pass ID (auto): <span class="mono-sm">#GRN-8941</span></p>
+    </section>
+
+    <!-- Confirm ke baad ka message -->
+    <p class="label-lg form-status" id="form-status" role="status"></p>
+
+  </main>
+
+  <!-- Confirm button -->
+  <footer class="sticky-footer">
+    <button class="btn btn-primary" type="button" onclick="confirmDelivery()">CONFIRM &amp; ADD TO STOCK</button>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteFlow - Issue Material To Work</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Header: back link aur title -->
+  <header class="top-header">
+    <a class="top-header__action" href="../home/index.html" aria-label="Back to home">
+      <!-- Upload back-arrow-icon.svg here -->
+      Back
+    </a>
+    <h1 class="headline-sm top-header__title">ISSUE MATERIAL TO WORK</h1>
+  </header>
+
+  <form class="issue-form" id="issue-form">
+    <main class="container issue-form__body">
+
+      <!-- Section 1: Material + brand dropdown aur live yard balance -->
+      <section class="card form-section">
+        <h2 class="headline-sm">1. Material &amp; Brand</h2>
+        <select class="field" id="material-select" aria-label="Material and brand">
+          <optgroup label="Cement (OPC 43)">
+            <option data-brand="UltraTech Cement" data-unit="Bags" data-stock="25" data-burn="30" selected>UltraTech Cement — 25 Bags</option>
+            <option data-brand="Ambuja Cements" data-unit="Bags" data-stock="12" data-burn="30">Ambuja Cements — 12 Bags</option>
+            <option data-brand="ACC Ltd" data-unit="Bags" data-stock="8" data-burn="30">ACC Ltd — 8 Bags</option>
+          </optgroup>
+          <optgroup label="Steel (TMT 12-16mm)">
+            <option data-brand="Tata Tiscon" data-unit="Tons" data-stock="8" data-burn="1.1">Tata Tiscon — 8.0 Tons</option>
+            <option data-brand="JSW Neosteel" data-unit="Tons" data-stock="4.2" data-burn="1.1">JSW Neosteel — 4.2 Tons</option>
+            <option data-brand="SAIL" data-unit="Tons" data-stock="2" data-burn="1.1">SAIL — 2.0 Tons</option>
+          </optgroup>
+          <optgroup label="Red Clay Bricks">
+            <option data-brand="Shree Ram Bricks" data-unit="Bricks" data-stock="3000" data-burn="2000">Shree Ram Bricks — 3,000 Bricks</option>
+            <option data-brand="Rajdhani Brick Kiln" data-unit="Bricks" data-stock="2200" data-burn="2000">Rajdhani Brick Kiln — 2,200 Bricks</option>
+            <option data-brand="Balaji Brick Works" data-unit="Bricks" data-stock="1000" data-burn="2000">Balaji Brick Works — 1,000 Bricks</option>
+          </optgroup>
+        </select>
+        <p class="badge-pill badge-pill--success balance-pill" id="balance-pill">Current Yard Balance: 25 Bags Available</p>
+      </section>
+
+      <!-- Section 2: Work location (naya location bhi add kar sakte ho) -->
+      <section class="card form-section">
+        <h2 class="headline-sm">2. Work Location</h2>
+        <div class="chip-group" id="location-group">
+          <button class="chip location-card" type="button" onclick="selectChip(this)">Foundation Piles</button>
+          <button class="chip location-card" type="button" onclick="selectChip(this)">Ground Floor Columns</button>
+          <button class="chip location-card" type="button" onclick="selectChip(this)">2nd Floor Slab</button>
+          <button class="chip location-card chip--active" type="button" onclick="selectChip(this)">3rd Floor Slab</button>
+          <button class="chip location-card" type="button" onclick="selectChip(this)">Boundary Wall</button>
+          <button class="chip location-card" type="button" onclick="selectChip(this)">Plastering Work</button>
+          <button class="chip location-card chip--add" type="button" onclick="toggleAddRow('location-add')">+ New Location</button>
+        </div>
+        <div class="add-row" id="location-add" hidden>
+          <input class="field" type="text" maxlength="40" placeholder="e.g. Terrace Waterproofing" aria-label="New work location name">
+          <button class="btn btn-primary" type="button" onclick="addChip('location-group', 'location-add', 'location-card')">ADD LOCATION</button>
+        </div>
+      </section>
+
+      <!-- Section 3: Contractor / gang -->
+      <section class="card form-section">
+        <h2 class="headline-sm">3. Assigned Contractor / Gang</h2>
+        <div class="chip-group" id="gang-group">
+          <button class="chip" type="button" onclick="selectChip(this)">Kumar RCC Team</button>
+          <button class="chip" type="button" onclick="selectChip(this)">Sharma Masonry Gang</button>
+          <button class="chip" type="button" onclick="selectChip(this)">Steel Fixing Crew</button>
+          <button class="chip chip--add" type="button" onclick="toggleAddRow('gang-add')">+ Add Gang Tag</button>
+        </div>
+        <div class="add-row" id="gang-add" hidden>
+          <input class="field" type="text" maxlength="40" placeholder="e.g. Verma Plumbing Crew" aria-label="New gang tag name">
+          <button class="btn btn-primary" type="button" onclick="addChip('gang-group', 'gang-add', '')">ADD GANG TAG</button>
+        </div>
+      </section>
+
+      <!-- Section 4: Quantity + overdraw safety guard -->
+      <section class="card form-section">
+        <h2 class="headline-sm">4. Quantity (<span id="qty-unit">Bags</span>)</h2>
+        <input class="field qty-input stock-number" id="issue-quantity" type="number" inputmode="decimal" step="any" min="0" value="10" aria-label="Quantity to issue" aria-describedby="overdraw-warning">
+        <div class="stepper-grid">
+          <button class="btn btn-outline" type="button" onclick="changeQuantity(-5)">-5</button>
+          <button class="btn btn-outline" type="button" onclick="changeQuantity(5)">+5</button>
+          <button class="btn btn-outline" type="button" onclick="changeQuantity(10)">+10</button>
+          <button class="btn btn-outline" type="button" onclick="changeQuantity(25)">+25</button>
+          <button class="btn btn-slate" type="button" onclick="setMax()">MAX</button>
+        </div>
+        <p class="label-lg" id="remaining-text">Stock Remaining After Issue: 15 Bags — Critical - reorder today</p>
+        <p class="label-lg overdraw-warning" id="overdraw-warning" role="alert" hidden>Cannot issue more than available stock (25 Bags)</p>
+        <p class="label-lg issue-status" id="issue-status" role="status"></p>
+      </section>
+
+    </main>
+
+    <!-- Submit -->
+    <footer class="sticky-footer">
+      <button class="btn btn-slate" id="issue-submit" type="submit">RECORD MATERIAL ISSUE</button>
+    </footer>
+  </form>
+
+</body>
+</html>

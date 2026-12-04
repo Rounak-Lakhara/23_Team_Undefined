@@ -1,0 +1,95 @@
+/* ============================================
+   inward/style.css - sirf Inward page ke styles
+   ============================================ */
+
+/* ---- Page layout ---- */
+.inward-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+/* ---- Step 1 > material tabs (chip ko rectangle banaya) ---- */
+.material-tab {
+  flex: 1 1 100%;
+  border-radius: 12px;
+}
+
+/* ---- Step 2 > dashed upload box ---- */
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 120px;
+  padding: 16px;
+  border: 2px dashed #64748B;
+  border-radius: 12px;
+  background: #F8FAFC;
+  color: #0F172A;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* ---- Step 4 > quantity input ---- */
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity-box__input {
+  flex: 1;
+  min-height: 72px;
+  text-align: right;
+}
+
+.quantity-box__unit {
+  flex: 0 0 auto;
+  color: var(--on-surface-variant);
+}
+
+/* ---- Quick stepper buttons ---- */
+.stepper-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stepper-grid > .btn {
+  flex: 1 1 calc(33.333% - 12px);
+}
+
+/* ---- Confirm message ---- */
+.form-status {
+  color: var(--on-success-container);
+}
+
+.form-status--error {
+  color: var(--danger);
+}
+
+/* ---- Tablet ---- */
+@media (min-width: 768px) {
+  .material-tab {
+    flex: 1 1 0;
+  }
+
+  .stepper-grid > .btn {
+    flex: 1 1 0;
+  }
+
+  .inward-form {
+    padding-top: 24px;
+  }
+}
+
+/* ---- Desktop ---- */
+@media (min-width: 1200px) {
+  .inward-form {
+    max-width: 800px;
+  }
+}
