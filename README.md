@@ -13,7 +13,7 @@ A mobile-first, static multi-page prototype that helps construction sites record
 
 ## Documents
 
-- **Product Requirements Document (PDF):** https://drive.google.com/drive/my-drive
+- **Product Requirements Document (PDF):** https://drive.google.com/file/d/105jHRfqucCrYyabcnLZZIr3McQ0djOkA/view?usp=sharing
   
 
 ## The problem
