@@ -8,7 +8,7 @@ A mobile-first, static multi-page prototype that helps construction sites record
 
 ## Live demo
 
-- **Deployed website (Vercel):** [team-undefined-nu.vercel.app/home/index.html](https://team-undefined-nu.vercel.app/home/index.html)
+- **Deployed website (Vercel):** [team-undefined-nu.vercel.app/home/index.html](https://team-undefined-nu.vercel.app/login/login.html)
   
 
 ## Documents
