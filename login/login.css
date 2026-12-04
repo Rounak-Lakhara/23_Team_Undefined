@@ -1,0 +1,144 @@
+/* ============================================
+   login/login.css - sirf Login page ke styles
+   ============================================ */
+
+/* ---- Page layout (mobile: brand upar, login neeche) ---- */
+.login {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Brand panel (logo + tagline) ---- */
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  background: #09090B;
+  text-align: center;
+}
+
+/* Logo size yahan se badlo (mobile me chota) */
+.login-brand__logo {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.login-brand__title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  color: #FAFAFA;
+}
+
+.login-brand__text {
+  font-size: 14px;
+  line-height: 20px;
+  color: #A1A1AA;
+}
+
+/* ---- Login panel ---- */
+.login-panel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-form__hint {
+  color: var(--on-surface-variant);
+}
+
+.login-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Recovery link (56px touch target) */
+.login-form__recovery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: underline;
+}
+
+/* ---- Tablet (768px - 1199px) ---- */
+@media (min-width: 768px) {
+  .login-brand {
+    padding: 40px 32px;
+  }
+
+  .login-brand__logo {
+    max-width: 320px;
+  }
+
+  .login-brand__title {
+    max-width: 600px;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .login-brand__text {
+    max-width: 600px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .login-panel {
+    padding: 40px 24px;
+  }
+}
+
+/* ---- Desktop (1200px+): do column, left me bada logo ---- */
+@media (min-width: 1200px) {
+  .login {
+    flex-direction: row;
+  }
+
+  .login-brand {
+    flex: 1 1 55%;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 24px;
+    padding: 64px;
+    text-align: left;
+  }
+
+  .login-brand__logo {
+    max-width: 520px;
+  }
+
+  .login-brand__title {
+    max-width: 520px;
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .login-brand__text {
+    max-width: 520px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .login-panel {
+    flex: 1 1 45%;
+    padding: 64px;
+  }
+}
