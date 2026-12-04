@@ -59,6 +59,27 @@
   scroll-snap-type: x proximity;
 }
 
+.logout-btn {
+    height: 55px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    background-color: #FBEEEC;
+    color:#A42F26;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.logout-btn:hover {
+    background-color: #b91c1c;
+    color: white;
+}
+
 .material-card {
   display: flex;
   flex: 0 0 280px;

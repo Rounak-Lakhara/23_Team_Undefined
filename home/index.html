@@ -12,24 +12,39 @@
 
   <!-- Top header: site ka naam + alert button + day/night toggle -->
   <header class="top-header">
-    <!-- Site location: abhi kis site par kaam ho raha hai (sirf dikhane ke liye dropdown) -->
+
     <h1 class="site-picker">
       <label class="label-sm site-picker__label" for="site-select">
-        <!-- Feather map-pin icon -->
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
         Site Location
       </label>
+
       <select class="field site-picker__select headline-sm" id="site-select">
         <option selected>Sector 62 - Tower B</option>
         <option>Sector 18 - Tower A</option>
         <option>Sector 21 - Block C</option>
       </select>
     </h1>
-    <a class="top-header__action top-header__action--alert" id="alert-button" href="../alert/index.html">
-      <!-- Feather bell icon -->
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+
+    <a class="top-header__action top-header__action--alert"
+       id="alert-button"
+       href="../alert/index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
       1 Alert
     </a>
+
+    <!-- Logout Button -->
+    <button class="logout-btn"
+      onclick="window.location.replace('../login/login.html')">
+      Logout
+    </button>
+
   </header>
 
   <main class="container dashboard">
