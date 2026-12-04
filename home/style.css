@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-top: 16px;
+  padding-top: 15px;
   padding-bottom: 24px;
 }
 
@@ -198,6 +198,19 @@
 
 /* ---- Desktop (1200px+) ---- */
 @media (min-width: 1200px) {
+  .top-header,
+  .sticky-footer {
+    padding-right: max(16px, calc((100% - 1440px) / 2));
+    padding-left: max(16px, calc((100% - 1440px) / 2));
+  }
+
+  .dashboard {
+    max-width: 1440px;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
   .material-card {
     flex-basis: 320px;
   }
